@@ -106,11 +106,14 @@ def create_payment():
 
 ## автоматична документація АПІ
 ### Swagger
+Ми використаємо бібліотеку ʼdrf-yasgʼ
 згідно керівництва https://drf-yasg.readthedocs.io/en/stable/readme.html#usage
 Для встановлення необхідно
 `pip install -U drf-yasg`
 
 додати бібліотеку в settings.py
+
+
 ```
 INSTALLED_APPS = [
    ...

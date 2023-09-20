@@ -103,3 +103,41 @@ def create_payment():
 
 ```
 Після вдалої транзакції в особистому кабінеті Stripe з'явиться відповідний запис про неї.
+
+## автоматична документація АПІ
+### Swagger
+згідно керівництва https://drf-yasg.readthedocs.io/en/stable/readme.html#usage
+Для встановлення необхідно
+`pip install -U drf-yasg`
+
+додати бібліотеку в settings.py
+```
+INSTALLED_APPS = [
+   ...
+   'django.contrib.staticfiles',  # required for serving swagger ui's css/js files
+   'drf_yasg',
+   ...
+]
+```
+оновити urls.py
+```
+path('swagger/', views.schema_view.with_ui('swagger', cache_timeout=0), name='swagger'),
+```
+
+views.py
+```
+schema_view = get_schema_view(
+    openapi.Info(
+        title="API description",
+        default_version="v1",
+        description="test Description",
+        contact=openapi.Contact(email="dl@lxt.nl")
+    ),
+    public=True,
+    generator_class=OpenAPISchemaGenerator,
+    permission_classes=(permissions.AllowAny,), )
+
+```
+
+Після цього ми бачитимемо тут http://127.0.0.1:8000/swagger/ все доступне АПІ і зможемо звідти робити HTTP запити
+

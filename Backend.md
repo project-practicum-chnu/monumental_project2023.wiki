@@ -65,5 +65,40 @@
 
 ## Опис функціоналу
 Клієнта, після замовлення товарів, перенаправляють на сторінку або показують способи оплати за товари, що є в корзині.
+
+## Деталі реалізації
 В нашому інтернет магазині буде оплата через картку за допомогою платіжної системи Stripe (https://stripe.com/docs)
 Задача бекенд розробника - інтегрувати дану систему в нашу.
+Для перевірки працездатності stripe надає тестовий режим (https://stripe.com/docs/test-mode). Він надає можливість симулювати використання Stripe без переводу реальних коштів. 
+
+У файлі налаштувань треба вказати ключі для використання тестового і потім реального режимів.
+
+Згідно документації https://stripe.com/docs/development/quickstart?lang=python інтеграція має проводитися
+- встановити бібліотеку stripe:  
+`pip3 install --upgrade stripe`
+
+Приклад Реалізації:  
+```code
+import json
+import os
+import stripe
+
+def create_payment():
+    try:
+        data = json.loads(request.data)
+        # Create a PaymentIntent with the order amount and currency
+        intent = stripe.PaymentIntent.create(
+            amount=calculate_order_amount(data['items']),
+            currency='usd',
+            # In the latest version of the API, specifying the `automatic_payment_methods` parameter is optional because Stripe enables its functionality by default.
+            automatic_payment_methods={
+                'enabled': True,
+            },
+        )
+        return jsonify({
+            'clientSecret': intent['client_secret']
+        })
+    except Exception as e:
+        return jsonify(error=str(e)), 403
+
+```
